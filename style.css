@@ -1,0 +1,379 @@
+/* The Haunting of Witchlight: the website.
+   The look is the game's own: its colours, its damask wallpaper, its
+   carved-wood panel frame and its pixel title font (all in img/ and fonts/). */
+
+@font-face {
+  font-family: "Witchlight";
+  src: url("fonts/witchlight.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #0e0b16;
+  --bg-raised: #1a1526;
+  --border: #3a3050;
+  --text: #ece4d4;
+  --text-dim: #a89fb5;
+  --accent: #8fe3a0;
+  --accent-strong: #5fcf78;
+  --gold: #d9b45a;
+  --danger: #ff8a7a;
+  --title-font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  /* The pixel font has no space of its own, so spaces come from the serif. */
+  --pixel-font: "Witchlight", var(--title-font);
+  --body-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --wrap: 1080px;
+  --gutter: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* The game's damask wallpaper (128x128, shown at 2x) under a dark wash. */
+  background:
+    linear-gradient(rgba(14, 11, 22, 0.9), rgba(14, 11, 22, 0.9)),
+    url("img/wallpaper.png") repeat;
+  background-size: auto, 256px 256px;
+  background-color: var(--bg);
+  image-rendering: pixelated;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.pixel { image-rendering: pixelated; }
+
+a { color: var(--accent); }
+a:hover { color: #c4f5cd; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+h1, h2, h3 { font-weight: normal; line-height: 1.15; margin: 0; }
+
+h2 {
+  font-family: var(--pixel-font);
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(143, 227, 160, 0.35);
+  margin-bottom: 1.25rem;
+}
+
+h3 {
+  font-family: var(--title-font);
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+section { margin-top: 4.5rem; }
+
+.note { color: var(--text-dim); font-size: 0.95rem; }
+
+/* The game's carved-wood frame with brass corners (9-slice, shown at 2x). */
+.panel {
+  border: 22px solid transparent;
+  border-image: url("img/panel.png") 16 fill / 22px stretch;
+  image-rendering: pixelated;
+  padding: 0.4rem 0.6rem;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: min(92vh, 860px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  image-rendering: pixelated;
+  z-index: -2;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(14, 11, 22, 0.15) 0%, rgba(14, 11, 22, 0) 35%, rgba(14, 11, 22, 0.75) 72%, var(--bg) 100%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+  padding-bottom: 2.5rem;
+}
+
+.crest { width: 64px; height: 64px; margin-bottom: 0.75rem; }
+
+h1 {
+  font-family: var(--pixel-font);
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  color: var(--accent);
+  text-shadow: 0 0 28px rgba(143, 227, 160, 0.45), 0 3px 0 #0b1a10;
+  letter-spacing: 0.02em;
+}
+
+.h1-small {
+  display: block;
+  font-size: 0.42em;
+  color: var(--text);
+  text-shadow: 0 2px 0 #000;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.15em;
+}
+
+.sub {
+  font-family: var(--title-font);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  margin: 0.75rem 0 0;
+  max-width: 34rem;
+  text-shadow: 0 2px 6px #000;
+}
+
+.status { width: 300px; font-size: 0.95rem; }
+.status dl { margin: 0; display: grid; gap: 0.6rem; }
+.status dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+}
+.status dd { margin: 0; font-family: var(--title-font); font-size: 1.12rem; }
+.status .lit { color: var(--accent); }
+
+/* ---------- Pitch ---------- */
+
+.pitch { margin-top: 3rem; }
+.pitch p { max-width: 44rem; }
+.lead {
+  font-family: var(--title-font);
+  font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--text);
+  margin-top: 0;
+}
+
+/* ---------- How a game goes ---------- */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  counter-reset: step;
+}
+
+.steps li { counter-increment: step; }
+.steps .panel { height: 100%; }
+.step-icons { display: flex; gap: 6px; margin-bottom: 0.6rem; min-height: 32px; }
+.step-icons img { width: 32px; height: 32px; }
+.steps h3::before {
+  content: counter(step) ". ";
+  color: var(--accent);
+}
+.steps p { margin: 0.4rem 0 0; font-size: 0.97rem; color: #d9d0c1; }
+
+/* ---------- Screens ---------- */
+
+.shot { margin: 0; }
+.shot img {
+  /* Screenshots scale smoothly; only the pixel art stays crisp. */
+  image-rendering: auto;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.shot figcaption { color: var(--text-dim); font-size: 0.92rem; margin-top: 0.5rem; }
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 860px;
+  margin: 1.5rem auto 0;
+}
+.phones .shot img { border-radius: 14px; }
+
+/* ---------- Places ---------- */
+
+.places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.place .place-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  image-rendering: pixelated;
+  border: 2px solid var(--border);
+  margin-bottom: 0.9rem;
+}
+
+.tagline {
+  font-family: var(--title-font);
+  font-style: italic;
+  color: #d9d0c1;
+  margin: 0.35rem 0 0.75rem;
+}
+
+.facts {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin: 0 0 0.5rem;
+}
+
+.haunts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.haunts li {
+  font-size: 0.88rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(14, 11, 22, 0.6);
+  color: #d9d0c1;
+}
+
+/* ---------- Explorers ---------- */
+
+.explorers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.explorer {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  background: rgba(26, 21, 38, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem;
+}
+.explorer img {
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+}
+.explorer h3 { font-size: 1.1rem; }
+.explorer .role { color: var(--accent); font-size: 0.85rem; letter-spacing: 0.04em; }
+.explorer p { margin: 0.35rem 0 0; font-size: 0.92rem; color: #d9d0c1; line-height: 1.45; }
+
+/* ---------- Features ---------- */
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.features li {
+  border-top: 2px solid var(--border);
+  padding-top: 0.9rem;
+}
+.features h3 { font-size: 1.15rem; color: var(--accent); }
+.features p { margin: 0.4rem 0 0; font-size: 0.97rem; color: #d9d0c1; }
+
+/* ---------- Where it stands ---------- */
+
+.stand {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2.5rem;
+}
+.stand h3 { margin-bottom: 0.6rem; }
+.stand ul { list-style: none; margin: 0; padding: 0; }
+.stand li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--border);
+}
+.stand li span:first-child { flex: 1; }
+.stand .in { color: var(--accent); font-size: 0.85rem; white-space: nowrap; }
+.stand .soon { color: var(--gold); font-size: 0.85rem; white-space: nowrap; }
+
+/* ---------- Footer ---------- */
+
+footer {
+  margin-top: 5rem;
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--border);
+  background: rgba(14, 11, 22, 0.85);
+  color: var(--text-dim);
+  font-size: 0.92rem;
+}
+.foot { display: flex; gap: 1rem; align-items: center; }
+.foot img { width: 48px; height: 48px; flex: none; }
+.foot p { margin: 0.15rem 0; }
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr 1fr; }
+  .explorers { grid-template-columns: 1fr 1fr; }
+  .features { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  section { margin-top: 3.25rem; }
+  .hero { min-height: 0; padding-top: 42vw; }
+  .hero-img { height: 70vw; bottom: auto; object-position: 50% 30%; }
+  .hero-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+  .status { width: 100%; }
+  .steps, .places, .explorers, .features, .stand { grid-template-columns: 1fr; }
+  .phones { gap: 0.6rem; }
+  .phones .shot figcaption { font-size: 0.8rem; }
+  .panel { border-width: 16px; border-image-width: 16px; }
+}
+
+/* Three TV moments under the phones. */
+.moments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+@media (max-width: 640px) {
+  .moments { grid-template-columns: 1fr; }
+}
