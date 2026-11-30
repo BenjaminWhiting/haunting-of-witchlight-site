@@ -17,10 +17,10 @@ There is no build step. Open `index.html` in a browser to preview, and push to
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The page |
+| `index.html` | The page, with a few lines of script at the bottom that fade each part in as it scrolls into view (without the script, or when the visitor asks for reduced motion, everything simply shows) |
 | `style.css` | The look, taken from the game's own colours, wallpaper and panel frames |
 | `fonts/witchlight.ttf` | The game's pixel title font. It has no space character, so spaces come from the serif after it |
-| `img/` | Art from the game (key art, place pictures, explorer portraits, icons) and screenshots taken from it |
+| `img/` | Art from the game (key art, place pictures, explorer portraits, haunt pictures) and screenshots taken from a real game played with bots |
 | `img/card.png` | The picture shown when the page is shared (1200 x 630) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 

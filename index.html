@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Haunting of Witchlight</title>
-<meta name="description" content="A haunted-house party game for one TV and everyone's phones. Explore a place that builds itself as you go, until the haunt begins and one of you is secretly the traitor. 3 to 6 players, in the browser.">
+<meta name="description" content="Explore a haunted house with your friends, then find out which of them has been working against you all along. A party game for one TV and everyone's phones, for 3 to 6 players.">
 <meta property="og:title" content="The Haunting of Witchlight">
-<meta property="og:description" content="A haunted-house party game for one TV and everyone's phones. Then the haunt begins, and one of you is secretly the traitor.">
+<meta property="og:description" content="Explore a haunted house with your friends, then find out which of them has been working against you all along.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://benjaminwhiting.github.io/haunting-of-witchlight-site/img/card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,186 +14,223 @@
 <link rel="icon" type="image/png" href="img/crest.png">
 <link rel="preload" href="fonts/witchlight.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
 <header class="hero">
   <img class="hero-img" src="img/keyart.png" alt="A crooked old mansion on a cliff at night, one window glowing green, with a lighthouse out at sea and fog rolling over the path up to the door." width="688" height="384">
+  <div class="fog fog-1" aria-hidden="true"></div>
+  <div class="fog fog-2" aria-hidden="true"></div>
   <div class="hero-shade" aria-hidden="true"></div>
 
   <div class="wrap hero-inner">
-    <div>
-      <img class="crest pixel" src="img/crest.png" alt="" width="64" height="64">
-      <h1><span class="h1-small">The Haunting of</span>Witchlight</h1>
-      <p class="sub">A haunted-house party game for one TV and everyone's phones. One of you is secretly the traitor, and nobody else knows who.</p>
-    </div>
-
-    <aside class="status panel" aria-label="At a glance">
-      <dl>
-        <div><dt>Players</dt><dd>3 to 6, best with 4</dd></div>
-        <div><dt>Plays on</dt><dd>A TV, plus a phone or computer each</dd></div>
-        <div><dt>Install</dt><dd>Nothing. It runs in the browser</dd></div>
-        <div><dt>Status</dt><dd class="lit">First playtests, December 2026</dd></div>
-      </dl>
-    </aside>
+    <img class="crest pixel" src="img/crest.png" alt="" width="64" height="64">
+    <p class="eyebrow">A party game for one TV and everyone's phones</p>
+    <h1><span class="h1-small">The Haunting of</span>Witchlight</h1>
+    <p class="hook">Explore a haunted house with your friends. Then find out which of them has been working against you all along.</p>
+    <ul class="chips" aria-label="At a glance">
+      <li>3 to 6 players</li>
+      <li>Your phones are the controllers</li>
+      <li>Nothing to install</li>
+    </ul>
+    <a class="cta" href="#night">See a game unfold <span aria-hidden="true">▼</span></a>
   </div>
 </header>
 
 <main>
 
-<section class="pitch wrap" aria-label="About the game">
-  <p class="lead">Everyone watches one screen. Everyone plays from the phone in their pocket.</p>
-  <p>Put the game on a TV or a monitor, scan the code it shows, type a name and pick an explorer. There's no app to install, and nobody needs to be on the same Wi-Fi. Then step into the dark together. The rooms come from a shuffled deck as you explore, so the place builds itself around you and is never laid out the same way twice.</p>
-  <p>Then the haunt begins: partway through in some places, from the very first turn in others. One of you has been chosen, and only their phone knows it. Each side races for its own goal before the clock runs out, and the heroes never quite know which of them to trust.</p>
+<section class="intro wrap reveal" aria-label="The idea">
+  <div class="intro-text">
+    <p class="big">Everyone watches the TV.<br>Everyone hides their phone.</p>
+    <p>Your phone holds your explorer, your dice and your secrets. The TV holds the house, and the house keeps growing, one dark room at a time, as you explore it. Then the haunt begins, one phone lights up with a secret, and game night stops being friendly.</p>
+  </div>
+  <img class="intro-phone" src="img/phone-role.jpg" width="750" height="1334" alt="A phone as The Sirens' Call begins: the haunt's story, then a box reading Your secret role, Make sure nobody is looking, with a Show my role button.">
 </section>
 
-<section class="wrap" aria-labelledby="how-h">
-  <h2 id="how-h">How a game goes</h2>
-  <ol class="steps">
-    <li><div class="panel">
-      <div class="step-icons"><img class="pixel" src="img/hero_move.png" alt="" width="32" height="32"></div>
-      <h3>Gather round</h3>
-      <p>Scan the code on the TV, pick one of six explorers and tap I'm ready. Short of players? Bots take the empty seats.</p>
-    </div></li>
-    <li><div class="panel">
-      <div class="step-icons"><img class="pixel" src="img/symbol_event.png" alt="" width="32" height="32"><img class="pixel" src="img/symbol_item.png" alt="" width="32" height="32"><img class="pixel" src="img/symbol_omen.png" alt="" width="32" height="32"></div>
-      <h3>Explore</h3>
-      <p>Walk into the dark to find new rooms. Some make you draw an Encounter, a Curio or, in some places, a Harbinger.</p>
-    </div></li>
-    <li><div class="panel">
-      <div class="step-icons"><img class="pixel" src="img/die_2.png" alt="" width="32" height="32"><img class="pixel" src="img/candle.png" alt="" width="32" height="32"></div>
-      <h3>Roll the dice</h3>
-      <p>Your explorer has four stats, Haste, Brawn, Nerve and Lore, and the dice decide how well they hold up.</p>
-    </div></li>
-    <li><div class="panel">
-      <div class="step-icons"><img class="pixel" src="img/traitor_move.png" alt="" width="32" height="32"></div>
-      <h3>The haunt begins</h3>
-      <p>Partway through, or from the start in some places, one player is secretly the traitor. Every haunt is its own story, with its own way for each side to win.</p>
-    </div></li>
+<section id="night" class="night" aria-labelledby="night-h">
+  <div class="wrap">
+    <h2 id="night-h" class="reveal">One night at Witchlight</h2>
+  </div>
+  <ol class="beats wrap">
+    <li class="beat reveal">
+      <div class="beat-media">
+        <img class="tv" src="img/tv-board.jpg" loading="lazy" width="1600" height="900" alt="The TV showing the ground floor of Witchlight Manor as explored so far, with the explorers' portraits in its rooms and Ignatius's turn ticking down at the top.">
+        <img class="phone" src="img/phone-turn.jpg" loading="lazy" width="750" height="1334" alt="A phone on its player's turn, with arrows to step into unexplored rooms and an End turn button.">
+      </div>
+      <div class="beat-text">
+        <h3>The door locks behind you.</h3>
+        <p>A handful of strangers, one house, and no way out but through. Every doorway opens onto a room nobody has seen yet, drawn from a shuffled deck, so the house is never laid out the same way twice.</p>
+      </div>
+    </li>
+    <li class="beat reveal">
+      <div class="beat-media">
+        <img class="tv" src="img/tv-encounter.jpg" loading="lazy" width="1600" height="900" alt="Florence walks into the Servants' Quarters and draws an Encounter card, The Smell of Baking.">
+      </div>
+      <div class="beat-text">
+        <h3>Every room is a gamble.</h3>
+        <p>Step inside and draw a card. The smell of warm bread steadies your nerve. A frozen locket weighs you down. A Harbinger brings the haunt one step closer. Roll the dice and hope your Haste, Brawn, Nerve and Lore hold up.</p>
+      </div>
+    </li>
+    <li class="beat beat-red reveal">
+      <div class="beat-media">
+        <img class="tv" src="img/tv-haunt.jpg" loading="lazy" width="1600" height="900" alt="The TV turning red as The Last Candle begins, telling everyone to check their phone for their secret role.">
+      </div>
+      <div class="beat-text">
+        <h3>Then the candle goes out.</h3>
+        <p>The haunt begins. The TV turns red, everyone checks their phone, and nobody lets anyone see. Somewhere around the coffee table, one of you just became the enemy.</p>
+      </div>
+    </li>
+    <li class="beat reveal">
+      <div class="beat-media">
+        <img class="tv" src="img/tv-candles.jpg" loading="lazy" width="1600" height="900" alt="As the round turns, a notice on the TV says that 2 new witch-candles burn somewhere in the house.">
+      </div>
+      <div class="beat-text">
+        <h3>Something moves in the dark.</h3>
+        <p>The traitor plays every turn like a hero, helping, smiling, rolling the dice with everyone else. Then the round turns, and two more witch-candles are burning somewhere in the house. Nobody saw who lit them.</p>
+      </div>
+    </li>
+    <li class="beat reveal">
+      <div class="beat-media">
+        <img class="tv" src="img/tv-accuse.jpg" loading="lazy" width="1600" height="900" alt="The TV announcing that Florence accuses Agatha of being the traitor, while the player list shows Agatha has accused Florence right back.">
+      </div>
+      <div class="beat-text">
+        <h3>Point the finger.</h3>
+        <p>Accuse anyone you share a room with. Get somebody to back you, and you can try to banish them. Pick the wrong one and it costs you, while the real traitor walks free, looking just as shocked as everyone else.</p>
+      </div>
+    </li>
+    <li class="beat reveal">
+      <div class="beat-media">
+        <img class="tv" src="img/tv-end.jpg" loading="lazy" width="1600" height="900" alt="The end screen: The heroes win! The traitor among you was... It was Ignatius all along! with the old caretaker's portrait.">
+      </div>
+      <div class="beat-text">
+        <h3>It was Ignatius all along.</h3>
+        <p>The reveal. The gasp. The "I knew it!" from the one who definitely did not know it. And the immediate demand for a rematch.</p>
+      </div>
+    </li>
   </ol>
 </section>
 
-<section class="wrap" aria-labelledby="screens-h">
-  <h2 id="screens-h">Two screens, one game</h2>
-  <figure class="shot">
-    <img src="img/tv-board.jpg" loading="lazy" width="1600" height="900" alt="The TV during The Last Candle: a map of the ground floor rooms explored so far with the explorers' portraits on them, Ignatius's turn with a timer at the top, and a side panel with the haunt's round count, what the traitor needs to win, and each player's four stats.">
-    <figcaption>The TV during a haunt: the house as far as anyone has explored it, whose turn it is, how long is left, and what each side needs to win.</figcaption>
-  </figure>
-  <div class="phones">
-    <figure class="shot">
-      <img src="img/phone-explorer.jpg" loading="lazy" width="750" height="1334" alt="A phone in the lobby: six explorer portraits, Dorian Pike the Retired Detective chosen with his four stats and his once-a-game ability, and a vote between Witchlight Manor, Grayhook Light and a random place.">
-      <figcaption>Pick an explorer and vote for where to play.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="img/phone-turn.jpg" loading="lazy" width="750" height="1334" alt="A phone on its player's turn: arrows to move up, left or right from the Witchlight Vestibule, 4 moves left, a Give something button and End turn.">
-      <figcaption>Your turn: pick an arrow and step into the dark.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="img/phone-role.jpg" loading="lazy" width="750" height="1334" alt="A phone as The Sirens' Call begins: the haunt's story, then a box reading Your secret role, Make sure nobody is looking, with a Show my role button.">
-      <figcaption>The haunt begins, and your phone hides your role until you ask.</figcaption>
-    </figure>
-  </div>
-  <div class="moments">
-    <figure class="shot">
-      <img src="img/tv-encounter.jpg" loading="lazy" width="1600" height="900" alt="The TV as Florence walks into the Servants' Quarters and draws an Encounter card, The Smell of Baking, which gives her one Nerve.">
-      <figcaption>A new room, and an Encounter in it.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="img/tv-haunt.jpg" loading="lazy" width="1600" height="900" alt="The TV turning red as The Last Candle begins, with its story, the rules for everyone, and a line telling everyone to check their phone for their secret role.">
-      <figcaption>The haunt begins. Everyone checks their phone, and nobody lets anyone see.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="img/tv-end.jpg" loading="lazy" width="1600" height="900" alt="The end screen on a green background: The heroes win! The traitor among you was... It was Ignatius all along! with the caretaker's portrait.">
-      <figcaption>The end, and the reveal.</figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="wrap" aria-labelledby="places-h">
-  <h2 id="places-h">Where to play</h2>
+  <h2 id="places-h" class="reveal">Pick your nightmare</h2>
   <div class="places">
-    <article class="place panel">
+    <article class="place panel reveal">
       <img class="place-img" src="img/place-witchlight-manor.png" alt="A dark mansion behind a broken fence under a full moon, one window lit green." width="128" height="72">
       <h3>Witchlight Manor</h3>
       <p class="tagline">The house builds itself around you, and halfway through one of you turns on the others.</p>
       <p class="facts">45 rooms · 8 haunts</p>
-      <ul class="haunts" aria-label="Haunts at Witchlight Manor">
-        <li>The Last Candle</li><li>The Hungry House</li><li>The Front Door Key</li><li>The Séance Bells</li>
-        <li>The Drowned Choir</li><li>The Wedding Guest</li><li>Lights Out</li><li>The Whispering Walls</li>
-      </ul>
     </article>
-    <article class="place panel">
+    <article class="place panel reveal">
       <img class="place-img" src="img/place-grayhook-light.png" alt="A tall old lighthouse with its lamp dark, on a rocky island in a grey sea, with fog and breaking waves." width="128" height="72">
       <h3>Grayhook Light</h3>
       <p class="tagline">You're stuck in a lighthouse with the tide coming in, and one of you was lying from the start.</p>
       <p class="facts">74 rooms · 3 haunts</p>
-      <ul class="haunts" aria-label="Haunts at Grayhook Light">
-        <li>The Wreckers' Signal</li><li>The Last Keeper</li><li>The Sirens' Call</li>
-      </ul>
     </article>
   </div>
 </section>
 
+<section class="wrap" aria-labelledby="haunts-h">
+  <h2 id="haunts-h" class="reveal">Eleven haunts. Eleven ways for the night to go wrong.</h2>
+  <p class="section-lead reveal">Every haunt is its own story, with its own plan for the traitor and its own way for the heroes to survive it.</p>
+  <ul class="haunt-cards">
+    <li class="haunt reveal">
+      <div class="haunt-pic"><img class="pixel" src="img/haunt-witch_candle.png" alt="A lit witch-candle with a green flame in a black iron holder." width="48" height="48"></div>
+      <span class="haunt-place">Witchlight Manor</span>
+      <h3>The Last Candle</h3>
+      <p>The green candle in the vestibule gutters and dies. In the dark, one of you hears a voice that wasn't there before, and listens.</p>
+    </li>
+    <li class="haunt reveal">
+      <div class="haunt-pic"><img class="pixel" src="img/haunt-black_water_3.png" alt="A pool of black water with two drowned hands reaching out of it." width="46" height="46"></div>
+      <span class="haunt-place">Witchlight Manor</span>
+      <h3>The Drowned Choir</h3>
+      <p>Far below, a choir begins to sing, and with every verse, black water wells up from the lowest floor. One of you knows the words.</p>
+    </li>
+    <li class="haunt reveal">
+      <div class="haunt-pic"><img class="pixel" src="img/haunt-wedding_ring.png" alt="An old gold wedding ring with a pale stone." width="48" height="48"></div>
+      <span class="haunt-place">Witchlight Manor</span>
+      <h3>The Wedding Guest</h3>
+      <p>Somewhere in the house an organ plays a wedding march. A bride who died two hundred years ago is still waiting at the altar, and one of you has agreed to stand beside her.</p>
+    </li>
+    <li class="haunt reveal">
+      <div class="haunt-pic"><img class="pixel" src="img/haunt-music_box.png" alt="An open wooden music box with a tiny dancer inside." width="48" height="48"></div>
+      <span class="haunt-place">Witchlight Manor</span>
+      <h3>The Whispering Walls</h3>
+      <p>The wallpaper begins to whisper. It knows your names. It knows what you're afraid of. And one of you is whispering back.</p>
+    </li>
+    <li class="haunt reveal">
+      <div class="haunt-pic"><img class="pixel" src="img/haunt-siren_light.png" alt="A glass fishing float in a rope net with a cold green light inside." width="48" height="48"></div>
+      <span class="haunt-place">Grayhook Light</span>
+      <h3>The Sirens' Call</h3>
+      <p>Something is singing out on the water. One of you came to call the sirens up out of the sea, and every siren-light lit where the sea can hear brings another voice.</p>
+    </li>
+    <li class="haunt reveal">
+      <div class="haunt-pic"><img class="pixel" src="img/haunt-sea_claw_mark.png" alt="Salt-crusted claw scratches torn across wet slate." width="48" height="48"></div>
+      <span class="haunt-place">Grayhook Light</span>
+      <h3>The Last Keeper</h3>
+      <p>Long ago, Grayhook's keeper killed his crew one by one, so that he would be the last. Tonight one of you has come to do the same.</p>
+    </li>
+  </ul>
+  <p class="also reveal">Also waiting in the dark: The Hungry House, The Front Door Key, The Séance Bells, Lights Out and The Wreckers' Signal.</p>
+</section>
+
 <section class="wrap" aria-labelledby="explorers-h">
-  <h2 id="explorers-h">The explorers</h2>
+  <h2 id="explorers-h" class="reveal">Who's walking in?</h2>
   <ul class="explorers">
-    <li class="explorer"><img class="pixel" src="img/explorer-1.png" alt="Ada Thornquist, a red-haired woman in round glasses and a green jacket." width="96" height="96"><div><h3>Ada Thornquist</h3><span class="role">Botanist</span><p>Goes anywhere a rare plant is said to grow. Hasn't slept well since she got here.</p></div></li>
-    <li class="explorer"><img class="pixel" src="img/explorer-2.png" alt="Bram Ashcombe, an old bearded man in a flat cap and a yellow coat, holding shears." width="96" height="96"><div><h3>Bram Ashcombe</h3><span class="role">Caretaker</span><p>Has looked after old, empty places for thirty years, and never once stayed the night.</p></div></li>
-    <li class="explorer"><img class="pixel" src="img/explorer-3.png" alt="Clementine Voss, a smiling woman in a tiny top hat and a red jacket, holding up a playing card." width="96" height="96"><div><h3>Clementine Voss</h3><span class="role">Stage Magician</span><p>Knows every trick in the book, and suspects this place knows a few more.</p></div></li>
-    <li class="explorer"><img class="pixel" src="img/explorer-4.png" alt="Dorian Pike, a stern old man with a white moustache and a bowler hat, holding a magnifying glass." width="96" height="96"><div><h3>Dorian Pike</h3><span class="role">Retired Detective</span><p>One last unsolved case, and every clue leads here.</p></div></li>
-    <li class="explorer"><img class="pixel" src="img/explorer-5.png" alt="Esme Hollowell, a pale woman with long dark hair, pearls and a purple shawl, glowing faintly." width="96" height="96"><div><h3>Esme Hollowell</h3><span class="role">Spirit Medium</span><p>The voices told her to come. They have not told her how to leave.</p></div></li>
-    <li class="explorer"><img class="pixel" src="img/explorer-6.png" alt="Felix Marsh, a worried young man in a backwards cap with a courier bag strap across his chest." width="96" height="96"><div><h3>Felix Marsh</h3><span class="role">Bicycle Courier</span><p>Was only supposed to deliver a parcel. The door locked behind him.</p></div></li>
+    <li class="explorer reveal"><img class="pixel" src="img/explorer-1.png" alt="Ada Thornquist, a red-haired woman in round glasses and a green jacket." width="96" height="96"><div><h3>Ada Thornquist</h3><span class="role">Botanist</span><p>Goes anywhere a rare plant is said to grow. Hasn't slept well since she got here.</p></div></li>
+    <li class="explorer reveal"><img class="pixel" src="img/explorer-2.png" alt="Bram Ashcombe, an old bearded man in a flat cap and a yellow coat, holding shears." width="96" height="96"><div><h3>Bram Ashcombe</h3><span class="role">Caretaker</span><p>Has looked after old, empty places for thirty years, and never once stayed the night.</p></div></li>
+    <li class="explorer reveal"><img class="pixel" src="img/explorer-3.png" alt="Clementine Voss, a smiling woman in a tiny top hat and a red jacket, holding up a playing card." width="96" height="96"><div><h3>Clementine Voss</h3><span class="role">Stage Magician</span><p>Knows every trick in the book, and suspects this place knows a few more.</p></div></li>
+    <li class="explorer reveal"><img class="pixel" src="img/explorer-4.png" alt="Dorian Pike, a stern old man with a white moustache and a bowler hat, holding a magnifying glass." width="96" height="96"><div><h3>Dorian Pike</h3><span class="role">Retired Detective</span><p>One last unsolved case, and every clue leads here.</p></div></li>
+    <li class="explorer reveal"><img class="pixel" src="img/explorer-5.png" alt="Esme Hollowell, a pale woman with long dark hair, pearls and a purple shawl, glowing faintly." width="96" height="96"><div><h3>Esme Hollowell</h3><span class="role">Spirit Medium</span><p>The voices told her to come. They have not told her how to leave.</p></div></li>
+    <li class="explorer reveal"><img class="pixel" src="img/explorer-6.png" alt="Felix Marsh, a worried young man in a backwards cap with a courier bag strap across his chest." width="96" height="96"><div><h3>Felix Marsh</h3><span class="role">Bicycle Courier</span><p>Was only supposed to deliver a parcel. The door locked behind him.</p></div></li>
   </ul>
 </section>
 
 <section class="wrap" aria-labelledby="features-h">
-  <h2 id="features-h">Made for a room full of people</h2>
+  <h2 id="features-h" class="reveal">Why your group will love it</h2>
   <ul class="features">
-    <li><h3>No app, no accounts</h3><p>Any phone or computer with a browser can join. Someone playing from home can watch the TV's screen on their own computer.</p></li>
-    <li><h3>Secrets stay on your phone</h3><p>The traitor's phone tells them what they are. The TV never does, and nothing it shows gives them away.</p></li>
-    <li><h3>Bots that really play</h3><p>Easy, Medium or Hard. Bots fill empty seats and play whole games, as heroes or as the traitor, using only what their own phone would show.</p></li>
-    <li><h3>Fair to both sides</h3><p>Every haunt is tuned by letting bots play it hundreds of times at every table size, so the heroes win about half the time.</p></li>
-    <li><h3>Short, Normal or Long</h3><p>Pick a game length and a turn timer in the lobby. A shorter game uses fewer rooms and brings the haunt on sooner, or hurries it along once it has begun.</p></li>
-    <li><h3>Step away, come back</h3><p>If a phone drops or someone leaves the room, a bot keeps their seat warm, and they rejoin right where they were.</p></li>
+    <li class="reveal"><h3>Lie to their faces</h3><p>The traitor plays every turn like a hero, plus a secret move nobody else sees. Keep smiling.</p></li>
+    <li class="reveal"><h3>Nothing to install</h3><p>Scan the code on the TV and you're in. Any phone or computer. No app, no accounts, no shared Wi-Fi needed.</p></li>
+    <li class="reveal"><h3>A new house every game</h3><p>119 rooms across two places, shuffled into a different layout every time you play.</p></li>
+    <li class="reveal"><h3>Short a player?</h3><p>Bots take the empty seats and play properly, as heroes or as the traitor, on Easy, Medium or Hard.</p></li>
+    <li class="reveal"><h3>Nobody gets an easy ride</h3><p>Every haunt is tested over hundreds of games between bots, so the heroes and the traitor both have a real shot.</p></li>
+    <li class="reveal"><h3>Friends far away</h3><p>Someone in another city can join from their phone and watch the TV's screen on their own computer.</p></li>
   </ul>
 </section>
 
-<section class="wrap" aria-labelledby="stand-h">
-  <h2 id="stand-h">Where it stands</h2>
-  <div class="stand panel">
-    <div>
-      <h3>In the game</h3>
-      <ul>
-        <li><span>Two places, 119 rooms</span><span class="in">in</span></li>
-        <li><span>Eleven haunts</span><span class="in">in</span></li>
-        <li><span>Six explorers</span><span class="in">in</span></li>
-        <li><span>Bots at three levels</span><span class="in">in</span></li>
-        <li><span>Phones and computers, the same game</span><span class="in">in</span></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Coming up</h3>
-      <ul>
-        <li><span>First playtests with real people</span><span class="soon">December 2026</span></li>
-        <li><span>More places and more haunts</span><span class="soon">after that</span></li>
-        <li><span>A public release</span><span class="soon">not yet</span></li>
-      </ul>
-    </div>
+<section class="finale" aria-label="The last word">
+  <div class="wrap reveal">
+    <img class="finale-crest pixel" src="img/crest.png" alt="" width="64" height="64">
+    <p class="finale-line">Someone at your table is already lying.</p>
+    <p class="finale-sub">Dim the lights. Get the phones out. The Haunting of Witchlight is coming soon.</p>
   </div>
-  <p class="note">The Haunting of Witchlight is in development, so anything here may still change.</p>
 </section>
 
 </main>
 
 <footer>
   <div class="wrap foot">
-    <img class="pixel" src="img/crest.png" alt="" width="48" height="48">
-    <div>
-      <p>The Haunting of Witchlight. © 2026, all rights reserved.</p>
-      <p><a href="https://benjaminwhiting.github.io/">More projects</a></p>
-    </div>
+    <p>The Haunting of Witchlight. © 2026, all rights reserved.</p>
+    <p><a href="https://benjaminwhiting.github.io/">More projects</a></p>
   </div>
 </footer>
+
+<script>
+  /* Fade each part in as it scrolls into view. Without this script, or with
+     reduced motion asked for, everything simply shows. */
+  (function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      items.forEach(function (el) { el.classList.add("seen"); });
+      return;
+    }
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("seen"); seen.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(function (el) { seen.observe(el); });
+  })();
+</script>
 
 </body>
 </html>
